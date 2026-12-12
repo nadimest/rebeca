@@ -1,0 +1,59 @@
+[
+  {
+    "event_id": "calculate-1",
+    "button_id": "calculate-button",
+    "inputs": {
+      "stock": "10",
+      "target": "2",
+      "volume": "100"
+    },
+    "expect_page": "dilution::result",
+    "expect_state": {
+      "valid": true,
+      "stock_ul": 20.0,
+      "diluent_ul": 80.0
+    }
+  },
+  {
+    "event_id": "revise-1",
+    "button_id": "revise",
+    "inputs": {},
+    "expect_page": "dilution::inputs"
+  },
+  {
+    "event_id": "invalid-1",
+    "button_id": "calculate-button",
+    "inputs": {
+      "stock": "10",
+      "target": "20",
+      "volume": "100"
+    },
+    "expect_page": "dilution::invalid",
+    "expect_state": {
+      "valid": false,
+      "stock_ul": null,
+      "diluent_ul": null
+    }
+  },
+  {
+    "event_id": "retry-1",
+    "button_id": "retry",
+    "inputs": {},
+    "expect_page": "dilution::inputs"
+  },
+  {
+    "event_id": "calculate-2",
+    "button_id": "calculate-button",
+    "inputs": {
+      "stock": "10",
+      "target": "1",
+      "volume": "100"
+    },
+    "expect_page": "dilution::result",
+    "expect_state": {
+      "valid": true,
+      "stock_ul": 10.0,
+      "diluent_ul": 90.0
+    }
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "version": "0",
+  "channel": "app_signals",
+  "baseURL": "https://synthetic.benchling.com",
+  "tenantId": "ten_synthetic",
+  "app": {
+    "id": "app_synthetic"
+  },
+  "appDefinition": {
+    "id": "appdef_synthetic",
+    "versionNumber": "0.0.1"
+  },
+  "message": {
+    "type": "v2.canvas.created",
+    "featureId": "hello",
+    "canvasId": "cnvs_synthetic"
+  }
+}

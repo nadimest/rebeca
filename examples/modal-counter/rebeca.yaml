@@ -1,0 +1,13 @@
+schema_version: 1
+name: NumPy counter
+actions:
+  increment: actions:increment
+canvas:
+  components:
+    - id: status
+      type: text
+      text: "Count: 0"
+    - id: increment
+      type: button
+      label: Increment
+      action: increment

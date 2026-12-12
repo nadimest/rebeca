@@ -1,0 +1,44 @@
+[
+  {
+    "event_id": "calculate-1",
+    "button_id": "calculate-button",
+    "inputs": {
+      "stock": "10",
+      "target": "2",
+      "volume": "100"
+    },
+    "canvas_id": "dilution-demo"
+  },
+  {
+    "event_id": "revise-1",
+    "button_id": "revise",
+    "inputs": {},
+    "canvas_id": "dilution-demo"
+  },
+  {
+    "event_id": "invalid-1",
+    "button_id": "calculate-button",
+    "inputs": {
+      "stock": "10",
+      "target": "20",
+      "volume": "100"
+    },
+    "canvas_id": "dilution-demo"
+  },
+  {
+    "event_id": "retry-1",
+    "button_id": "retry",
+    "inputs": {},
+    "canvas_id": "dilution-demo"
+  },
+  {
+    "event_id": "calculate-2",
+    "button_id": "calculate-button",
+    "inputs": {
+      "stock": "10",
+      "target": "1",
+      "volume": "100"
+    },
+    "canvas_id": "dilution-demo"
+  }
+]

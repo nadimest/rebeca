@@ -1,0 +1,47 @@
+[project]
+name = "rebeca"
+version = "0.0.1"
+description = "Local application framework for Benchling Canvas apps"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "src/rebeca/panel_assets/syntax.LICENSE.txt"]
+authors = [
+    { name = "Nadim Morhell", email = "nadimest@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = ["PyYAML>=6.0.3,<7"]
+
+[project.scripts]
+rebeca = "rebeca.cli:main"
+
+[project.optional-dependencies]
+benchling = [
+    "cryptography>=46,<47",
+]
+authoring = [
+    "fastapi>=0.115,<1",
+    "mcp>=2.3,<3",
+    "uvicorn>=0.30,<1",
+]
+modal = [
+    "modal>=1.6.2,<2",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.14,<1"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/rebeca/worker.py" = ["E402"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+rebeca = ["panel_assets/*"]

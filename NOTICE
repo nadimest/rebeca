@@ -1,0 +1,12 @@
+Rebeca
+Copyright (c) 2026 Nadim Morhell
+
+Except where otherwise noted, Rebeca is licensed under the MIT License.
+See LICENSE for the complete terms.
+
+Third-party software:
+
+The packaged syntax bundle contains Prism 1.30.0, licensed under the MIT License.
+Copyright (c) 2012 Lea Verou.
+The complete third-party notice is in src/rebeca/panel_assets/syntax.LICENSE.txt
+in the source tree and rebeca/panel_assets/syntax.LICENSE.txt in the package.

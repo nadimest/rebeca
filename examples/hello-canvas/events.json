@@ -1,0 +1,5 @@
+[
+  {"event_id": "event-1", "canvas_id": "local", "button_id": "greet-button", "inputs": {}},
+  {"event_id": "event-1", "canvas_id": "local", "button_id": "greet-button", "inputs": {}},
+  {"event_id": "event-2", "canvas_id": "local", "button_id": "greet-button", "inputs": {}}
+]

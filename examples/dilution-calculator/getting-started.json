@@ -1,0 +1,6 @@
+{
+  "title": "Try your first dilution",
+  "inputs": "Stock concentration: 10 mM · Target concentration: 2 mM · Final volume: 100 µL",
+  "expected": "20 µL stock + 80 µL diluent. A target above the stock concentration shows a correctable input error.",
+  "change": "In actions.py, change the low-volume reminder from 1 µL to 2 µL. A 10 mM stock to 0.15 mM target in 100 µL should still give 1.5 µL stock + 98.5 µL diluent, now with a reminder."
+}

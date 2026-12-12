@@ -1,0 +1,5 @@
+[
+  {"event_id": "run-1", "canvas_id": "local", "button_id": "run", "inputs": {"plate": "plt_demo_001", "analysis": "Summary"}},
+  {"event_id": "run-1", "canvas_id": "local", "button_id": "run", "inputs": {"plate": "plt_demo_001", "analysis": "Summary"}},
+  {"event_id": "run-2", "canvas_id": "local", "button_id": "run", "inputs": {"plate": "plt_demo_001", "analysis": "Simulate failure"}}
+]

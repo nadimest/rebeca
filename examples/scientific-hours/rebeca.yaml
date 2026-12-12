@@ -1,0 +1,26 @@
+schema_version: 1
+name: Cultivation hours
+scientific:
+  action: calculate
+  entity_input: measurement
+  read_fields:
+    - Time of measurement
+  write_fields:
+    Cultivation time [h]: cultivation_hours
+actions:
+  calculate: actions:calculate
+canvas:
+  components:
+    - id: measurement
+      type: text_input
+      label: Approved measurement entity ID
+    - id: start
+      type: text_input
+      label: Cultivation start (ISO timestamp with timezone)
+    - id: calculate
+      type: button
+      label: Calculate cultivation hours
+      action: calculate
+    - id: status
+      type: text
+      text: Ready. Uses approved app-level scientific access.

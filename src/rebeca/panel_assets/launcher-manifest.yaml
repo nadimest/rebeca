@@ -1,0 +1,15 @@
+manifestVersion: 1
+info:
+  name: REBeCA project launcher
+  version: 0.1.0
+  description: Shared notebook launcher for REBeCA application projects.
+features:
+  - id: rebeca_workflows
+    name: REBeCA workflows
+    type: CANVAS
+    locations: [ENTRY]
+subscriptions:
+  deliveryMethod: WEBHOOK
+  messages:
+    - type: v2.canvas.created
+    - type: v2.canvas.userInteracted

@@ -1,0 +1,33 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked --all-extras
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run --all-extras python -m unittest discover -s tests -v
+      - run: uv run rebeca check examples/plate-analysis/rebeca.yaml
+      - name: Validate and publish a Git application without compute
+        run: >-
+          uv run rebeca project --state-dir "$RUNNER_TEMP/rebeca-application-ci" ci lab-tools
+          --repository . --ref HEAD --subdirectory examples/lab-tools
+          --name 'Lab tools' --publish --output "$RUNNER_TEMP/rebeca-receipt.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: application-source-python-${{ matrix.python }}
+          path: |
+            ${{ runner.temp }}/rebeca-receipt.json
+            ${{ runner.temp }}/rebeca-application-ci/revisions/
+          if-no-files-found: error
+      - run: uv build

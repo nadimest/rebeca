@@ -1,0 +1,52 @@
+# Copy into a trusted application repository's .github/workflows/ after host setup.
+# The runner owns the configured local workspace; application code still runs in Modal.
+name: REBeCA release
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Exact application commit to release
+        required: true
+      target_version:
+        description: Reviewed target version
+        required: true
+      deployment_version:
+        description: Reviewed current deployment version (0 for first activation)
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: rebeca-lab-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: [self-hosted, rebeca]
+    environment: rebeca-release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+      - name: Validate, publish, build, test and activate
+        env:
+          REBECA_COMMIT: ${{ inputs.commit }}
+          REBECA_TARGET_VERSION: ${{ inputs.target_version }}
+          REBECA_DEPLOYMENT_VERSION: ${{ inputs.deployment_version }}
+          REBECA_RELEASE_USERS: ${{ vars.REBECA_RELEASE_USERS }}
+        run: >-
+          /opt/rebeca/.venv/bin/rebeca project --state-dir /var/lib/rebeca ci lab-tools
+          --repository "$GITHUB_WORKSPACE" --ref "$REBECA_COMMIT"
+          --subdirectory apps/lab-tools --name 'Lab tools'
+          --publish --build --app rebeca-development
+          --events "$GITHUB_WORKSPACE/apps/lab-tools/ci-events.json"
+          --deploy lab --target-version "$REBECA_TARGET_VERSION"
+          --deployment-version "$REBECA_DEPLOYMENT_VERSION"
+          --users "$REBECA_RELEASE_USERS" --note 'Reviewed CI release'
+          --request-id "github-$GITHUB_RUN_ID"
+          --output "$RUNNER_TEMP/rebeca-release-receipt.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: rebeca-release-${{ github.run_id }}
+          path: ${{ runner.temp }}/rebeca-release-receipt.json
+          if-no-files-found: warn

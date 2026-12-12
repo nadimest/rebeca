@@ -1,0 +1,40 @@
+schema_version: 3
+name: Dilution calculator
+actions:
+  calculate: actions:calculate
+initial_workflow: dilution
+workflows:
+  dilution:
+    name: Calculate a dilution
+    start: inputs
+    nodes:
+      inputs:
+        type: screen
+        name: Enter concentrations and volume
+        components:
+          - id: introduction
+            type: text
+            text: 'Calculate stock and diluent volumes for one dilution. Try 10 mM stock, 2 mM target and 100 µL final volume: expect 20 µL stock + 80 µL diluent. Assumes additive volumes; check suitability for your assay.'
+          - {id: stock, type: text_input, label: Stock concentration (mM)}
+          - {id: target, type: text_input, label: Target concentration (mM)}
+          - {id: volume, type: text_input, label: Final volume (µL)}
+          - {id: calculate-button, type: button, label: Calculate volumes, next: calculate}
+      calculate: {type: action, action: calculate, next: valid}
+      valid:
+        type: branch
+        value: {state: valid}
+        equals: true
+        then: result
+        else: invalid
+      result:
+        type: screen
+        name: Dilution recipe
+        components:
+          - {id: recipe, type: text, text: Your dilution recipe will appear here., bind: result}
+          - {id: revise, type: button, label: Change inputs, next: inputs}
+      invalid:
+        type: screen
+        name: Check your inputs
+        components:
+          - {id: input-error, type: text, text: Check the concentrations and volume., bind: error}
+          - {id: retry, type: button, label: Correct inputs, next: inputs}

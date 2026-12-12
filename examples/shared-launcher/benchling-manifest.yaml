@@ -1,0 +1,15 @@
+manifestVersion: 1
+info:
+  name: REBeCA workflow launcher (development)
+  version: 0.1.0
+  description: Development launcher for two synthetic REBeCA workflows.
+features:
+  - id: rebeca_workflows
+    name: REBeCA workflows
+    type: CANVAS
+    locations: [ENTRY]
+subscriptions:
+  deliveryMethod: WEBHOOK
+  messages:
+    - type: v2.canvas.created
+    - type: v2.canvas.userInteracted

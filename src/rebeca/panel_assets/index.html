@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REBeCA · Workspace</title><link rel="stylesheet" href="/assets/panel.css"><link rel="stylesheet" href="/assets/workbench.css"><link rel="stylesheet" href="/assets/code.css"><script src="/assets/syntax.js" defer></script><script src="/assets/canvas.js" defer></script><script src="/assets/panel.js" defer></script><script src="/assets/progress.js" defer></script><script src="/assets/import.js" defer></script><script src="/assets/code.js" defer></script><script src="/assets/designer.js" defer></script><script src="/assets/compute.js" defer></script><script src="/assets/deployments.js" defer></script><script src="/assets/connections.js" defer></script><script src="/assets/sessions.js" defer></script></head>
+<body>
+<a class="skip" href="#main">Skip to workspace</a>
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-mark" data-icon="layers"></span><span class="brand-name">REBeCA</span></a>
+  <div class="workspace-label"><span class="workspace-icon">W</span><div><strong id="workspaceName">Workspace</strong><small>Local workspace</small></div></div>
+  <p class="nav-label">WORKSPACE</p>
+  <nav aria-label="Workspace navigation">
+    <button class="nav-item active" data-view="projects" title="Projects"><span data-icon="layout"></span><span class="nav-text">Projects</span></button>
+    <button class="nav-item" data-view="sessions" title="Sessions"><span data-icon="activity"></span><span class="nav-text">Sessions</span></button>
+    <button class="nav-item" data-view="connections" title="Connections"><span data-icon="plug"></span><span class="nav-text">Connections</span></button>
+    <button class="nav-item" data-view="clients" title="AI clients"><span data-icon="terminal"></span><span class="nav-text">AI clients</span></button>
+  </nav>
+  <div class="sidebar-bottom"><span class="local-dot"></span> Self-hosted foundation<small>One workspace · local operator access</small></div>
+</aside>
+<div class="shell">
+<header class="topbar"><button id="sidebarToggle" class="icon-button" title="Toggle navigation" aria-label="Toggle navigation" aria-expanded="true"><span data-icon="panel"></span></button><span class="breadcrumb-copy">Workspace <span class="crumb">/</span> <strong id="breadcrumb">Projects</strong></span><span class="mode-tag">LOCAL</span></header>
+<main id="main" tabindex="-1">
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<section id="projectsView" class="view">
+  <div class="page-heading"><div><h1>Projects</h1><p class="subtitle">Build and manage your Benchling applications.</p></div><div class="heading-actions"><button id="importButton" class="secondary">Import source</button><button id="createButton" class="primary">New project</button></div></div>
+  <div class="summary-strip"><div><strong id="projectCount">0</strong><span>Active projects</span></div><div><strong id="publishedCount">0</strong><span>Source revisions</span></div><div><strong id="sessionCount">0</strong><span>Canvas sessions</span></div><div id="adoptionSteps" class="summary-tip">Create → Test → Deploy</div></div>
+  <div class="list-toolbar"><label class="search-label"><span data-icon="search"></span><input id="search" type="search" placeholder="Search projects" aria-label="Search projects"></label><label class="check-label"><input type="checkbox" id="showArchived"> Show archived</label></div>
+  <div class="view-toggle" aria-label="Project layout"><button id="gridViewButton" class="icon-button active" title="Grid view" aria-label="Grid view"><span data-icon="layout"></span></button><button id="listViewButton" class="icon-button" title="List view" aria-label="List view"><span data-icon="list"></span></button></div><div id="projectList" class="workflow-list grid" aria-live="polite"></div>
+  <div class="workflow-footer"><span class="local-dot"></span>Source changes are shared with CLI and MCP clients using this workspace.</div>
+</section>
+<section id="detailView" class="view" hidden>
+  <header class="project-heading">
+    <div class="project-identity"><button id="backButton" class="project-back" aria-label="Back to projects" title="Back to projects">←</button><div class="title-line"><h1 id="detailName"></h1><span id="versionBadge" class="badge"></span><span id="dirtyBadge" class="badge amber" hidden>Unsaved changes</span></div><p id="detailIdentity" class="sr-only"></p></div>
+    <div class="project-actions"><span id="saveState" class="save-status" role="status">Saved</span><button id="saveButton" class="primary" disabled>Save changes</button><details id="projectMenu" class="workbench-menu project-menu"><summary aria-label="Project actions" title="Project actions">···</summary><div class="menu-panel"><p class="menu-label">PROJECT</p><button id="historyTab" type="button">Version history</button><button id="gitTab" type="button">Settings &amp; Git</button><hr><button id="validateButton" type="button">Validate source</button><button id="publishButton" type="button">Publish source…</button><hr><button id="renameButton" type="button">Rename</button><button id="duplicateButton" type="button">Duplicate</button><button id="exportButton" type="button">Export source</button><button id="reloadButton" type="button">Reload saved version</button><hr><button id="archiveButton" class="danger" type="button">Archive project…</button></div></details></div>
+  </header>
+  <section id="projectProgress" class="project-progress" aria-label="Project status" hidden>
+    <div class="progress-heading"><div id="progressFacts"></div><button id="refreshProgress" class="text-button" type="button">Refresh status</button></div>
+    <div class="progress-next"><p id="progressNext" role="status"></p><button id="progressAction" class="secondary" type="button"></button></div>
+    <p class="progress-pins">Existing Canvases keep their pinned release when a new version is deployed.</p>
+  </section>
+  <details id="firstRunGuide" class="first-run-guide" hidden>
+    <summary id="firstRunTitle">Try this example</summary>
+    <div id="firstRunContent"></div>
+    <p>Workspace previews show the screens. To run the calculation, build and test a release, or follow the local development instructions in README.md.</p>
+    <p id="firstRunExecution"></p>
+    <div class="first-run-actions"><button id="firstRunCode" class="secondary" type="button">Explore the code</button><button id="firstRunTest" class="secondary" type="button">Build &amp; test</button></div>
+  </details>
+  <nav class="project-views" aria-label="Project views"><div class="project-view-tabs" role="tablist"><button id="designTab" class="project-tab" role="tab" aria-selected="false">Design</button><button id="sourceTab" class="project-tab active" role="tab" aria-selected="true">Code</button><button id="computeTab" class="project-tab" role="tab" aria-selected="false">Build &amp; test</button><button id="deployTab" class="project-tab" role="tab" aria-selected="false">Deploy</button></div><span id="projectViewLabel" class="project-view-label"></span><button id="toggleCodePreview" type="button" class="secondary" aria-pressed="false" hidden>Preview</button></nav>
+  <div id="sourcePane" class="workbench">
+    <section id="sourceWorkspace" class="code-workspace" aria-label="Code workspace">
+      <aside id="sourceExplorer" class="source-explorer" aria-label="File explorer">
+        <div class="explorer-heading"><span>EXPLORER</span><button id="collapseSourceFolders" type="button" title="Collapse folders" aria-label="Collapse folders">⊟</button></div>
+        <div id="explorerProjectName" class="explorer-project"></div>
+        <div id="fileList" class="source-tree" role="tree" aria-label="Project files"></div>
+      </aside>
+      <div class="editor-group">
+        <div class="editor-tabstrip"><button id="toggleSourceExplorer" type="button" class="explorer-toggle" title="Toggle file explorer" aria-label="Toggle file explorer" aria-expanded="true" aria-controls="sourceExplorer"><span data-icon="panel"></span></button><div id="sourceTabs" class="source-tabs" role="tablist" aria-label="Open source files"></div></div>
+        <div id="editorEmpty" class="code-welcome"><span class="code-welcome-symbol" aria-hidden="true">&lt;/&gt;</span><h2>Open a file to start editing</h2><p>Choose a file from Explorer.</p><p id="closedFileEdits" hidden>Your unsaved edits are kept when you close a tab.</p></div>
+        <div id="editorFileView" class="editor-file-view" hidden><div id="editorFilename" class="editor-breadcrumb"></div><div class="source-code-area"><pre id="sourceLineNumbers" class="source-line-numbers" aria-hidden="true">1</pre><div class="code-editor" id="codeEditor"><pre id="sourceHighlight" class="source-highlight" aria-hidden="true" tabindex="-1"><code id="highlightedCode"></code></pre><textarea id="sourceEditor" class="source-editor" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Source file contents" aria-describedby="editorFilename"></textarea></div></div></div>
+      </div>
+      <div class="source-statusbar"><span id="sourceFileSummary"></span><div><span id="lineCount">No file open</span><span id="editorPosition"></span><span>Spaces: 2</span><span>UTF-8</span><span id="editorLanguage">Plain text</span></div></div>
+    </section>
+    <section id="codePreview" class="preview-panel card" hidden><div class="panel-heading"><strong>Canvas preview</strong><select id="previewPage" aria-label="Preview page"></select><span class="badge">STATIC</span></div><div class="canvas-surround"><div class="canvas-frame"><div class="canvas-app-heading"><span class="app-icon" data-icon="layers"></span><div><strong id="previewName">Project</strong><small>Benchling Canvas approximation</small></div></div><div id="canvasPreview" class="canvas-content"></div></div></div><p class="preview-note">Preview never runs Python or accesses lab data. Action buttons are disabled; supported Markdown is approximated locally.</p></section>
+  </div>
+  <section id="designPane" class="design-workspace" hidden aria-label="Application designer">
+    <div class="designer-toolbar"><div id="designNav" class="design-location"></div><div id="designToolbar" class="design-tools"></div></div>
+    <div class="designer-layout"><div class="design-main"><div id="designSurface" class="design-surface"></div><div id="designViewTools" class="design-view-tools" hidden></div></div><aside id="designInspector" class="design-inspector" aria-label="Properties" hidden></aside></div>
+    <div class="designer-statusbar"><span id="designContext"></span><span>Select a block to edit its properties</span></div>
+  </section>
+  <section id="computePane" class="compute-pane" hidden>
+    <div class="card compute-review"><div class="panel-heading"><div><strong>Build &amp; Test</strong><p class="muted">Build a published revision, then test its interactions with synthetic data.</p></div><div class="first-run-actions"><button id="validateForBuild" class="secondary">Check project structure</button><button id="refreshCompute" class="secondary">Refresh</button></div></div>
+      <div class="compute-body"><details id="projectCheckReport"><summary>Project checks</summary><div id="projectCheckContent"><p class="muted">Check saved source without running Python. Execution checks and behavioural assertions run separately on a built release.</p></div></details><p id="computeSourceStatus" class="muted"></p><button id="publishForBuild" class="secondary" hidden>Publish saved source…</button><label>Published source revision<select id="computeRevision"></select></label><div id="computeReview"></div><div class="compute-actions"><button id="buildEnvironment" class="primary">Build environment</button><button id="retryCompute" class="secondary" hidden>Recover submitted request</button></div><p id="buildNextStep" class="muted" role="status"></p></div>
+    </div>
+    <div class="card fixture-card"><div class="panel-heading"><strong>Test the sample scenario</strong><span class="badge">ISOLATED</span></div><div class="compute-body"><label>Built release<select id="computeRelease"></select></label><p id="fixtureOrigin" class="muted"></p><div id="fixtureSummary"></div><details id="testGuidance"><summary>Suggested behavioural tests</summary><div id="computeTestGuidance"></div></details><details id="fixtureAdvanced"><summary>Edit events and assertions (advanced JSON)</summary><label>Ordered events (JSON)<textarea id="fixtureEvents" rows="13" spellcheck="false" aria-label="Interaction fixtures JSON"></textarea></label><p class="muted">Each event clicks a button on the current page. Assert expect_page, expect_updates or expect_state. records contains synthetic scientific inputs; tests make no live scientific assignments.</p><button id="resetFixtures" class="secondary" type="button">Restore revision’s sample scenario</button></details><button id="runFixtures" class="primary">Run sample scenario</button><p id="testNextStep" class="muted" role="status"></p></div></div>
+    <div class="card compute-history"><div class="panel-heading"><strong>Build &amp; test history</strong></div><div id="computeOperations" class="compute-body"></div></div>
+    <div id="computeDetail" class="card compute-body" aria-live="polite" hidden></div>
+  </section>
+  <section id="deployPane" class="deploy-pane" hidden>
+    <div class="card"><div class="panel-heading"><div><strong>Deploy a tested release</strong><p class="muted">Review the installation, release and access before activation.</p></div><button id="refreshDeployment" class="secondary">Refresh</button></div><div class="compute-body">
+      <label>Configured installation target<select id="deploymentTarget"></select></label><div id="deploymentTargetFacts"></div><div id="deploymentCurrent"></div>
+      <label>Tested release<select id="deploymentRelease"></select></label><div id="deploymentReleaseFacts"></div>
+      <div id="deploymentAccess"><label class="check-label"><input id="deploymentAllUsers" type="checkbox"> Allow all users within the operator’s target policy</label><label>User IDs<textarea id="deploymentUsers" rows="2" placeholder="User IDs, separated by commas or newlines"></textarea></label></div>
+      <label>Review note<input id="deploymentNote" maxlength="500" placeholder="Why are you making this change?"></label><div class="compute-actions deployment-actions"><button id="activateDeployment" class="primary">Activate release</button><button id="cancelRollback" class="secondary" hidden>Cancel rollback selection</button><button id="disableDeployment" class="secondary">Disable deployment</button><button id="recoverDeployment" class="secondary" hidden>Recover submitted change</button></div>
+      <p class="muted">New Canvas selections use the active release. Existing Canvases retain their release and state. Access is checked on each event. Disabling blocks subsequent work and delivery; work already in flight may finish.</p>
+    </div></div>
+    <div class="card"><div class="panel-heading"><strong>Deployment history</strong></div><div id="deploymentHistory" class="compute-body"></div></div>
+    <div class="card deployment-pins"><div class="panel-heading"><strong>Canvas release pins</strong></div><div id="deploymentPins" class="compute-body"></div></div>
+  </section>
+  <section id="gitPane" class="card git-pane" hidden><h2>Project settings</h2><form id="tagsForm" class="tag-settings"><label>Tags<input id="projectTags" maxlength="840" placeholder="e.g. plates, analysis"><small>Optional labels, separated by commas. Up to 20 tags, 40 characters each.</small></label><button id="saveTags" class="secondary" type="submit" disabled>Save tags</button></form><hr><div id="gitContent"></div></section>
+  <section id="diagnostics" class="card diagnostics" aria-live="polite" hidden></section>
+  <section id="historyPane" class="card history-panel" hidden></section>
+</section>
+<section id="sessionsView" class="view" hidden>
+  <div class="page-heading"><div><h1>Sessions</h1><p class="subtitle">Follow each Canvas, from first interaction to its latest result.</p></div><button id="refreshSessions" class="secondary">Refresh</button></div>
+  <div id="sessionSummary" class="session-summary"></div>
+  <div class="session-layout">
+    <section class="card session-browser" aria-label="Session history">
+      <div class="session-sources" role="tablist" aria-label="Activity source"><button id="canvasSessionsTab" class="active" role="tab" aria-selected="true">Canvas sessions</button><button id="otherExecutionsTab" role="tab" aria-selected="false">Tests &amp; other executions</button></div>
+      <form id="sessionFilters" class="session-filters"><label class="search-label"><span data-icon="search"></span><input id="sessionSearch" type="search" maxlength="200" placeholder="Search project, connection or Canvas" aria-label="Search sessions"></label><select id="sessionStatus" aria-label="Session status"><option value="all">All statuses</option><option value="needs_attention">Needs attention</option><option value="running">Running</option><option value="idle">Idle</option></select><button class="secondary" type="submit">Filter</button></form>
+      <p id="sessionListHint" class="session-list-hint">One session per Canvas. Returning later keeps its history together.</p>
+      <div id="sessionList" aria-live="polite"></div><div id="sessionPagination" class="session-pagination"></div>
+    </section>
+    <section id="sessionDetail" class="card session-detail" aria-label="Session detail" aria-live="polite"><div class="session-placeholder"><span data-icon="activity"></span><h2>A history for every Canvas</h2><p>Select a session to explore its activity and action runs.</p></div></section>
+  </div>
+</section>
+<section id="connectionsView" class="view" hidden>
+<div class="page-heading"><div><p class="eyebrow">YOUR LAB, CONNECTED</p><h1>Connections</h1><p class="subtitle">Connect Benchling and verify each step through a real Canvas delivery.</p></div><div class="heading-actions"><button id="connectionRefresh" class="secondary">Refresh diagnostics</button><button id="connectionAdd" class="primary">Add a new connection</button></div></div>
+<div id="connectionList" class="connection-grid"></div>
+</section>
+<section id="clientsView" class="view" hidden><div class="page-heading"><div><p class="eyebrow">BRING YOUR OWN ASSISTANT</p><h1>AI clients</h1><p class="subtitle">Build with your assistant. Review and publish here.</p></div></div><article class="card client-card"><span class="badge">LOCAL STDIO MCP</span><h2>Connect this workspace</h2><p>Add this server configuration to a compatible local MCP client. It uses the same project drafts as this panel.</p><pre id="mcpConfig"></pre><button id="copyConfig" class="secondary">Copy configuration</button><div class="callout">Local MCP can create, edit, validate, preview and publish source. It cannot execute code, build dependencies or deploy. Hosted remote MCP and per-client permissions are planned.</div></article></section>
+<footer class="app-footer">REBeCA · Application tools for scientific workflows <span>Local foundation · managed accounts and hosting are not enabled</span></footer>
+</main></div>
+<dialog id="connectionDialog" class="connection-dialog" aria-labelledby="connectionFormTitle"><div id="connectionSetup"><div class="dialog-heading"><h2 id="connectionFormTitle">Connect Benchling</h2><button id="closeConnection" type="button" class="icon-button" aria-label="Close connection dialog">×</button></div>
+<p>Connect an installed Benchling app using its credentials. REBeCA finds its installation details for you.</p>
+<details><summary>Need to install the Benchling app first?</summary><ol><li><a href="/connections/launcher-manifest" download>Download the REBeCA launcher manifest</a> and create the app in Developer Console → Apps. Install its version from Version History, or ask your tenant admin to install the shared app.</li><li>In App Workspace → Access, give the app access to the projects it needs.</li><li>Copy the app client ID and secret from its settings, then connect below.</li></ol><p><a href="https://docs.benchling.com/docs/getting-started-benchling-apps" target="_blank" rel="noreferrer">Benchling setup guide</a></p></details>
+<form id="connectionForm" autocomplete="off">
+<label>Name<input id="connection-name" required maxlength="200" placeholder="Our lab"></label>
+<label>Benchling URL<input id="connection-base_url" type="url" required placeholder="https://your-tenant.benchling.com"></label>
+<label>App client ID<input id="connection-client_id" required autocomplete="off"></label>
+<label>App client secret<input id="connection-client_secret" type="password" required autocomplete="new-password"></label>
+<p id="connectionCredentialsHelp" class="muted">Find these in the app's Benchling settings. Credentials are saved privately on this computer and never sent to application actions.</p>
+<label id="connectionAppChoice" hidden>Installed Benchling app<select id="connection-installation_id"><option value="">Choose the app you installed for REBeCA</option></select><span class="muted">These credentials can see several apps. Select the REBeCA launcher.</span></label>
+<p id="connectionError" class="error" role="alert"></p><div class="dialog-actions"><button id="connectionCancel" class="secondary" type="button">Cancel</button><button id="connectionSubmit" class="primary" type="submit">Connect Benchling</button></div>
+</form></div></dialog>
+<dialog id="createDialog"><form id="createForm"><div class="dialog-heading"><div><p class="eyebrow" id="createEyebrow">NEW PROJECT</p><h2 id="createTitle">Create project</h2></div><button type="button" class="icon-button" id="closeCreate" aria-label="Close">×</button></div><label id="starterLabel">Start from<select id="starterKind"><option value="dilution">Dilution calculator · working example</option><option value="demo">Lab tools · workflow structure demo</option><option value="simple">Simple Python action</option></select></label><label id="createTagsLabel">Tags<input id="createTags" maxlength="840" placeholder="e.g. plates, analysis"><small>Optional labels, separated by commas.</small></label><label>Project name<input id="newName" required maxlength="200" placeholder="e.g. Plate quality check"></label><label>Project ID<input id="newId" required pattern="[a-zA-Z0-9_-]{1,80}" maxlength="80" placeholder="plate-quality-check"><small>Stable identity. Letters, numbers, underscores and hyphens.</small></label><section id="importSection" hidden aria-label="Import source">
+<label>Import from<select id="importKind"><option value="files">Project source files</option><option value="export">Rebeca export (.json)</option><option value="paste">Paste JSON (advanced)</option></select></label>
+<p id="importHelp" class="muted"></p><label id="importPickerLabel"><span id="importPickerTitle">Project source files</span><input id="importPicker" type="file" multiple></label>
+<label id="importLabel" hidden>Source files (JSON mapping)<textarea id="importSource" rows="8" spellcheck="false" placeholder='{"rebeca.yaml":"...","actions.py":"...","pyproject.toml":"..."}'></textarea></label>
+<div id="importReview" aria-live="polite"></div><p id="importDestination" class="muted"></p><p class="muted">Import saves an editable copy. Python is not executed. Review source files for credentials or private data before importing.</p>
+</section><p id="createHelp" class="muted">Start with connected screens, workflow steps and Python actions. Edit it here or connect your AI client.</p><p id="createError" class="error" role="alert"></p><div class="dialog-actions"><button type="button" id="cancelCreate" class="secondary">Cancel</button><button type="submit" id="submitCreate" class="primary">Create project</button></div></form></dialog>
+<dialog id="renameDialog"><form id="renameForm"><h2>Rename project</h2><label>Project name<input id="renameName" required maxlength="200"></label><p class="muted">The stable project ID and published revisions are retained.</p><p id="renameError" class="error" role="alert"></p><div class="dialog-actions"><button type="button" id="cancelRename" class="secondary">Cancel</button><button type="submit" class="primary">Save name</button></div></form></dialog>
+<dialog id="confirmDialog"><form method="dialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="dialog-actions"><button value="cancel" class="secondary">Cancel</button><button value="confirm" id="confirmAction" class="primary">Confirm</button></div></form></dialog>
+</body></html>

@@ -1,0 +1,13 @@
+schema_version: 1
+name: hello-canvas
+actions:
+  greet: actions:greet
+canvas:
+  components:
+    - id: status
+      type: text
+      text: Ready to run.
+    - id: greet-button
+      type: button
+      label: Say hello
+      action: greet

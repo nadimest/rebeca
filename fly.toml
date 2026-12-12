@@ -1,0 +1,45 @@
+# Example single-host configuration. Choose a unique app name and set your own origin and Modal app.
+app = "rebeca-your-name"
+primary_region = "arn"
+kill_signal = "SIGTERM"
+kill_timeout = "35s"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[deploy]
+  strategy = "immediate"
+
+[env]
+  REBECA_PUBLIC_ORIGIN = "https://rebeca-your-name.fly.dev"
+  REBECA_OPERATOR_USER = "operator"
+  REBECA_MODAL_APP = "rebeca-your-name"
+  REBECA_BUILD_ALLOWANCE = "10"
+  REBECA_TEST_EVENT_ALLOWANCE = "100"
+  MODAL_ENVIRONMENT = "main"
+
+[[mounts]]
+  source = "rebeca_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = false
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/_health"
+
+[[vm]]
+  memory = "1gb"
+  cpu_kind = "shared"
+  cpus = 1
+
+[[restart]]
+  policy = "never"

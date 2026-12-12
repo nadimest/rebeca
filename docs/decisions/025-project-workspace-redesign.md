@@ -1,0 +1,25 @@
+# ADR 025: One project workspace with contextual editing tools
+
+The workflow/screen authoring model and Design navigation are superseded by [ADR 027](027-workflow-owned-screens.md).
+
+Status: implemented 2026-11-01 at the user's request. Updates the project editor presentation in ADR 014/017/018; source and execution contracts remain unchanged.
+
+The previous project view stacked workspace navigation, project-management buttons, six tabs, a designer header, a page/flow/component sidebar, a toolbar and an always-visible property inspector. The user requested a full redesign because the hierarchy felt like several nested applications.
+
+Use one compact project header, one save action and four primary views: Design, Code, Build & test and Deploy. Place secondary actions—version history, Settings & Git, validation, source publication, rename, duplicate, export, reload and archive—in one Project actions menu. Saving, publishing source, building/testing and deployment keep their existing distinct behavior and authorization.
+
+Schema-2 projects open directly in Design. A single picker selects pages or flows, with an adjacent creation menu. The canvas or graph occupies the available workspace. Insert block/Add step opens a temporary palette; properties appear only after selecting a block/node or opening page/flow settings. Advanced component IDs, bindings and positioning controls are collapsed. Page and flow settings use the same drawer instead of permanent toolbar forms. Graph view controls remain on the graph surface, with width fitting on initial selection and an explicit Fit command. No second expanded-editor mode is needed.
+
+Code initially used horizontal file tabs and a large editor; [ADR 026](026-code-workspace-explorer.md) replaces this with a file explorer and tabs opened on demand. Preview is optional and remains static. Schema-1 projects open in Code with guidance when Design is requested. The global navigation collapses to its icon rail while inside a project; smaller screens retain the existing global navigation adaptation. Secondary menus and the inspector close with Escape. Archived source and mutation controls remain read-only while page/flow selection and property inspection remain available.
+
+Design and Code share the header Save changes action. Existing expected-version checks, dirty-navigation guards, source export, Python preservation and static validation continue to apply. Designer serialization can reformat YAML as before. No API permission, supported Benchling component, runtime, Cloud dependency or compute behavior is added. The layout uses packaged CSS/JavaScript under the existing CSP and asset allowlist, with no new runtime/build dependency.
+
+Validation uses disposable local drafts with a Python import marker. Browser checks cover default Design entry, component text edits and insertion, page/flow creation, page settings, branch edits, source-file editing/saving, current-view preservation after design save, unsaved-change navigation guards, optional preview, release-history access, legacy Code entry, archived property inspection and Escape dismissal. Readback verifies saved declarations, preserved Python bytes and an untouched import marker. Layout checks at desktop, 760px and 430px widths include zero horizontal page overflow. These are local UI/static-authoring checks; they allocate no Modal compute, publish no source and change no Benchling connection or deployment.
+
+Verification: all 232 regression tests, Ruff lint/format, JavaScript syntax, source/wheel builds and packaged stylesheet checks pass. Browser save/readback preserves Python bytes and leaves the no-execution marker untouched. The local panel was reloaded, the original Lab tools draft remains at version 1, and the disposable preview server/tab were stopped after review.
+
+## 2026-11-07 — Pointer-centered graph zoom
+
+Trackpad pinch and Ctrl/Cmd + wheel now zoom the Design graph around the pointer; ordinary scrolling retains native panning. Safari gesture events use incremental scale changes and suppress duplicate wheel scaling during a gesture. Buttons share the same in-place zoom update, centered on the visible canvas. The existing 25–160% limits remain. A padded viewport permits zooming out around a pointer without immediately hitting the scroll origin. Selection and the property inspector remain mounted; zoom/pan do not change source or draft versions. Gesture listeners are disposed on graph re-render, screen editing and project reset.
+
+Verification: twelve browser checks with synthetic wheel/gesture events against a disposable local panel covered pixel/line/page deltas, pointer anchoring, limits, button zoom/reset, native-pan event handling, incremental gestures, duplicate suppression, selection/inspector preservation, archived inspection and listener cleanup/re-entry. The existing 17 JavaScript checks and six panel integration tests pass. These checks verify browser layout and event handling, not physical trackpad hardware or native Safari gesture delivery. No application actions, compute, publication or deployment were requested.

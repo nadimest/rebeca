@@ -1,0 +1,19 @@
+# ADR 014: Self-hostable browser workspace and private managed boundary
+
+Status: implemented local authoring/inspection panel; managed identity, hosted operations and browser build/deploy remain pending.
+
+Deliver the customer experience incrementally alongside the minimum managed foundation. Keep the panel and public services self-hostable in this repository. The user explicitly selected a sibling private `rebeca-cloud` repository for managed orchestration; it consumes the public runtime rather than copying it. No remote repository or hosting is provisioned by the local initialization.
+
+Use the existing FastAPI/authoring dependencies and packaged static HTML/CSS/JavaScript, without an additional frontend build/runtime/CDN dependency for this first panel. The product needs workflow management and source/Canvas review; a framework or visual programming editor can follow actual complexity. All workflow operations use the existing shared versioned services; static preview still never imports actions.
+
+Keep the bearer HTTP API's browser-origin rejection intact. A separate loopback panel uses an ephemeral eight-hour HttpOnly SameSite session, exact Host/Origin checks and a CSRF nonce for mutations. Its internal adapter forwards authorized browser calls into the existing authoring API with an internal server-generated bearer credential. Neither credential appears in URLs or MCP configuration. Source, logs and names are rendered as text; packaged scripts/styles are governed by CSP. This local operator model is deliberately not Internet authentication or organization membership.
+
+Publications, environment releases and deployments are separate UI concepts. Operations pages read actual recent workspace records without initializing an executor, calling upstream APIs or inventing success states. The connection screen explains unsupported setup rather than showing a fake connected badge. Build, isolated test, deployment and recovery buttons require durable authorized application services before being exposed.
+
+Browser mutations retain expected-version concurrency. Source validation/preview is static; no live scientific lookup or local subprocess action path is reachable through the panel. Future hosted tests must use isolated execution and fixture-only scientific policies by default. No control-plane secret values are returned through panel endpoints.
+
+The private service starts with operator-managed membership and server-selected workspace paths. Hosted identity-provider/session integration, storage/artifacts, workers, secret provisioning and remote MCP auth remain separate gates. It must not expose the local panel session mechanism directly on the Internet. See the active control-panel build plan and private BUILD_PLAN.md for deliverables/evidence.
+
+Design update requested by the user on 2026-10-24: follow canvas-builder’s dark slate sidebar, blue primary actions, neutral cards, compact editor, button/tab patterns and collapsible navigation. Inspected its theme, shell, dashboard and shadcn-style components as references. This adapter implements those patterns without copying legacy business logic or introducing its Supabase account/data model into the self-hosted runtime. Supabase Auth/Postgres/private Storage was subsequently selected for the private Cloud service in [ADR 015](015-managed-supabase-python.md); it is not a dependency of this local panel.
+
+Editor update (2026-10-25): extension-aware colors use a packaged Prism bundle with a native textarea and synchronized noninteractive token layer. A pinned npm/esbuild maintainer step rebuilds this asset; installed/self-hosted Python distributions still require no frontend build, Node runtime or CDN. The existing CSP remains unchanged. Generated source is rendered as text nodes, with native plain-text fallback for large files and forced-colors accessibility.

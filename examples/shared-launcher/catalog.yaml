@@ -1,0 +1,12 @@
+schema_version: 1
+workflows:
+  - id: hello
+    name: Hello counter
+    path: ../hello-canvas/rebeca.yaml
+    users: '*'
+    configuration_version: demo-1
+  - id: analysis
+    name: Plate analysis
+    path: ../plate-analysis/rebeca.yaml
+    users: '*'
+    configuration_version: demo-1

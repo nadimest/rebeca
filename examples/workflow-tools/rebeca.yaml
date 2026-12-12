@@ -1,0 +1,200 @@
+schema_version: 3
+name: Lab tools
+actions:
+  summarize: actions:summarize
+initial_workflow: tools
+workflows:
+  tools:
+    name: Choose a tool
+    start: home
+    nodes:
+      home:
+        type: screen
+        name: Choose a tool
+        components:
+        - id: welcome
+          type: text
+          text: '## Lab tools'
+        - id: fill-open
+          type: button
+          label: Fill plate
+          next: fill
+        - id: hitpick-open
+          type: button
+          label: Hitpick
+          next: hitpick
+      fill:
+        type: workflow
+        workflow: fill-plate
+      hitpick:
+        type: workflow
+        workflow: hitpick
+  fill-plate:
+    name: Fill plate
+    start: configure
+    nodes:
+      configure:
+        type: screen
+        name: Fill plate
+        components:
+        - id: fill-fields
+          type: section
+          children:
+          - id: fill-plate
+            type: text_input
+            label: Synthetic plate ID
+          - id: fill-mode
+            type: select
+            label: Mode
+            options:
+            - Full plate
+            - Selected wells
+        - id: fill-run
+          type: button
+          label: Review fill
+          next: summarize
+        - id: fill-back
+          type: button
+          label: Back to tools
+          next: home
+      summarize:
+        type: subflow
+        flow: summarize-plate
+        inputs:
+          plate:
+            input: fill-plate
+          operation:
+            literal: Fill plate
+        outputs:
+          summary: summary
+        next: check
+      check:
+        type: branch
+        value:
+          state: valid
+        equals: true
+        then: review
+        else: invalid
+      review:
+        type: screen
+        name: Review
+        components:
+        - id: fill-summary
+          type: text
+          text: No result yet.
+          bind: summary
+        - id: fill-result-home
+          type: button
+          label: Back to tools
+          next: home
+        - id: fill-revise
+          type: button
+          label: Change inputs
+          next: configure
+      invalid:
+        type: screen
+        name: Check inputs
+        components:
+        - id: fill-validation-message
+          type: text
+          text: Supply a synthetic plate ID before continuing.
+        - id: fill-retry
+          type: button
+          label: Change inputs
+          next: configure
+      home:
+        type: workflow
+        workflow: tools
+  hitpick:
+    name: Hitpick
+    start: configure
+    nodes:
+      configure:
+        type: screen
+        name: Hitpick
+        components:
+        - id: hitpick-plate
+          type: text_input
+          label: Synthetic plate ID
+        - id: hitpick-wells
+          type: select_multi
+          label: Wells
+          options:
+          - A1
+          - A2
+          - B1
+          - B2
+        - id: hitpick-run
+          type: button
+          label: Review hitpick
+          next: summarize
+        - id: hitpick-back
+          type: button
+          label: Back to tools
+          next: home
+      summarize:
+        type: subflow
+        flow: summarize-plate
+        inputs:
+          plate:
+            input: hitpick-plate
+          operation:
+            literal: Hitpick
+        outputs:
+          summary: summary
+        next: check
+      check:
+        type: branch
+        value:
+          state: valid
+        equals: true
+        then: review
+        else: invalid
+      review:
+        type: screen
+        name: Review
+        components:
+        - id: hitpick-summary
+          type: text
+          text: No result yet.
+          bind: summary
+        - id: hitpick-result-home
+          type: button
+          label: Back to tools
+          next: home
+        - id: hitpick-revise
+          type: button
+          label: Change inputs
+          next: configure
+      invalid:
+        type: screen
+        name: Check inputs
+        components:
+        - id: hitpick-validation-message
+          type: text
+          text: Supply a synthetic plate ID before continuing.
+        - id: hitpick-retry
+          type: button
+          label: Change inputs
+          next: configure
+      home:
+        type: workflow
+        workflow: tools
+subflows:
+  summarize-plate:
+    inputs:
+    - plate
+    - operation
+    outputs:
+    - summary
+    start: compute
+    nodes:
+      compute:
+        type: action
+        action: summarize
+        next: return
+      return:
+        type: end
+        outputs:
+          summary:
+            state: computed_summary

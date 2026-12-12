@@ -1,0 +1,13 @@
+schema_version: 1
+name: Third workflow
+actions:
+  run: actions:run
+canvas:
+  components:
+    - id: result
+      type: text
+      text: Ready for the third workflow.
+    - id: run
+      type: button
+      label: Run
+      action: run

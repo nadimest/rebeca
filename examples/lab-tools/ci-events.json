@@ -1,0 +1,41 @@
+[
+  {
+    "event_id": "fixture-0",
+    "button_id": "fill-open",
+    "inputs": {},
+    "expect_page": "fill"
+  },
+  {
+    "event_id": "fixture-1",
+    "button_id": "fill-run",
+    "inputs": {
+      "fill-plate": "plate-fixture",
+      "fill-mode": "Full plate"
+    },
+    "expect_page": "results"
+  },
+  {
+    "event_id": "fixture-2",
+    "button_id": "result-home",
+    "inputs": {},
+    "expect_page": "home"
+  },
+  {
+    "event_id": "fixture-3",
+    "button_id": "hitpick-open",
+    "inputs": {},
+    "expect_page": "hitpick"
+  },
+  {
+    "event_id": "fixture-4",
+    "button_id": "hitpick-run",
+    "inputs": {
+      "hitpick-plate": "plate-fixture-2",
+      "hitpick-wells": [
+        "A1",
+        "B2"
+      ]
+    },
+    "expect_page": "results"
+  }
+]

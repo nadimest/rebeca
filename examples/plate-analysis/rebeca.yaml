@@ -1,0 +1,21 @@
+schema_version: 1
+name: Plate analysis (simulated)
+actions:
+  analyse: actions:analyse
+canvas:
+  components:
+    - id: plate
+      type: entity_search
+      label: Plate
+      entity_type: plate
+    - id: analysis
+      type: select
+      label: Analysis
+      options: [Quality check, Summary, Simulate failure]
+    - id: run
+      type: button
+      label: Run simulated analysis
+      action: analyse
+    - id: status
+      type: text
+      text: Select a plate ID and analysis to begin.

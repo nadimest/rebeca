@@ -1,0 +1,5 @@
+[project]
+name = "rebeca-modal-counter"
+version = "0.0.1"
+requires-python = ">=3.12"
+dependencies = ["numpy==2.3.4"]

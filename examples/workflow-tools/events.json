@@ -1,0 +1,41 @@
+[
+  {
+    "event_id": "fixture-0",
+    "canvas_id": "fixture",
+    "button_id": "fill-open",
+    "inputs": {}
+  },
+  {
+    "event_id": "fixture-1",
+    "canvas_id": "fixture",
+    "button_id": "fill-run",
+    "inputs": {
+      "fill-plate": "plate-fixture",
+      "fill-mode": "Full plate"
+    }
+  },
+  {
+    "event_id": "fixture-2",
+    "canvas_id": "fixture",
+    "button_id": "fill-result-home",
+    "inputs": {}
+  },
+  {
+    "event_id": "fixture-3",
+    "canvas_id": "fixture",
+    "button_id": "hitpick-open",
+    "inputs": {}
+  },
+  {
+    "event_id": "fixture-4",
+    "canvas_id": "fixture",
+    "button_id": "hitpick-run",
+    "inputs": {
+      "hitpick-plate": "plate-fixture-2",
+      "hitpick-wells": [
+        "A1",
+        "B2"
+      ]
+    }
+  }
+]

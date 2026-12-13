@@ -1,0 +1,31 @@
+[
+  {
+    "event_id": "show-1",
+    "button_id": "show-stream",
+    "expect_page": "preview::live",
+    "expect_state": {
+      "view": 1
+    }
+  },
+  {
+    "event_id": "reconnect-1",
+    "button_id": "reconnect-stream",
+    "expect_page": "preview::live",
+    "expect_state": {
+      "view": 2
+    }
+  },
+  {
+    "event_id": "hide-1",
+    "button_id": "hide-stream",
+    "expect_page": "preview::intro"
+  },
+  {
+    "event_id": "show-2",
+    "button_id": "show-stream",
+    "expect_page": "preview::live",
+    "expect_state": {
+      "view": 3
+    }
+  }
+]

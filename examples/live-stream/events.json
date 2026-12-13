@@ -1,0 +1,26 @@
+[
+  {
+    "event_id": "show-1",
+    "button_id": "show-stream",
+    "canvas_id": "synthetic-stream-demo",
+    "inputs": {}
+  },
+  {
+    "event_id": "reconnect-1",
+    "button_id": "reconnect-stream",
+    "canvas_id": "synthetic-stream-demo",
+    "inputs": {}
+  },
+  {
+    "event_id": "hide-1",
+    "button_id": "hide-stream",
+    "canvas_id": "synthetic-stream-demo",
+    "inputs": {}
+  },
+  {
+    "event_id": "show-2",
+    "button_id": "show-stream",
+    "canvas_id": "synthetic-stream-demo",
+    "inputs": {}
+  }
+]

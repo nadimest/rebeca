@@ -1,0 +1,26 @@
+schema_version: 3
+name: Synthetic live preview
+actions:
+  connect: actions:connect
+initial_workflow: preview
+workflows:
+  preview:
+    name: View a live image
+    start: intro
+    nodes:
+      intro:
+        type: screen
+        name: Streaming example
+        components:
+          - id: explanation
+            type: text
+            text: 'Display a synthetic trace from a separately hosted media server. No instrument is connected. Each connection lasts up to ten minutes; reconnect to start another session.'
+          - {id: show-stream, type: button, label: Show live preview, next: connect}
+      connect: {type: action, action: connect, next: live}
+      live:
+        type: screen
+        name: Synthetic live trace
+        components:
+          - {id: live-image, type: text, text: Start the media server to see frames., bind: live_image}
+          - {id: reconnect-stream, type: button, label: Reconnect, next: connect}
+          - {id: hide-stream, type: button, label: Hide preview, next: intro}

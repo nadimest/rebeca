@@ -1,0 +1,4 @@
+# Replace this with a hostname you own and point its DNS to this host.
+media.example.org {
+    reverse_proxy 127.0.0.1:8790
+}

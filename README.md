@@ -92,6 +92,7 @@ The [verification records](docs/verification/) describe what was tested. The [la
 | Follow a guided first project | [Browser and assistant walkthrough](docs/first-tool.md) |
 | Run the calculator locally | [Dilution example](examples/dilution-calculator/README.md) |
 | Write your own application | [Authoring guide](docs/authoring-guide.md) and [workflows and screens](docs/application-flows.md) |
+| Show a live plot or image stream | [Streaming recipe and self-hosted example](docs/live-streaming.md) |
 | Keep your source in Git | [Git projects](docs/git-projects.md) |
 | Inspect runs and errors | [Workspace and Sessions guide](docs/control-panel.md) |
 | Work on Rebeca itself | [Development guide](docs/development.md) |

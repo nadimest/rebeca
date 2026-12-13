@@ -19,3 +19,5 @@ Scientific release actions can declare a narrow custom-entity read and scalar re
 Use [project/Git services](git-projects.md) for repository sync, exact-commit CI and exporting edits. GUI and MCP write the same definition with expected versions.
 
 A project is one application with workflows, owned screens and Python actions. Add flat tags in **Settings** or through `update_project`; tags are workspace metadata and do not change source or Git provenance. See [the project model](decisions/018-application-projects-and-tags.md).
+
+For live plots or image sequences, see the [streaming recipe](live-streaming.md) and its standalone synthetic media server. It uses existing text/Markdown components and a separately hosted HTTPS stream; it does not add a Canvas block or execute a server inside an action.
